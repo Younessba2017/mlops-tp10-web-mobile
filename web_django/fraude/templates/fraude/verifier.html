@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contr&ocirc;le de fraude</title>
+    <style>
+        body { margin: 0; background: #f2f5fb; color: #22304f; font: 16px Arial, sans-serif; }
+        main { max-width: 480px; margin: 32px auto; padding: 24px; background: white; }
+        label { display: block; }
+        input[type="number"] { width: 100%; box-sizing: border-box; margin-top: 5px; padding: 8px; }
+        button { padding: 10px 18px; border: 0; background: #1b2a5b; color: white; font: inherit; cursor: pointer; }
+        .resultat { padding: 12px; background: #e4f3ed; }
+        .alerte { padding: 12px; background: #fae8e8; }
+        .errorlist { color: #9e2727; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Contr&ocirc;le de fraude</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">V&eacute;rifier</button>
+    </form>
+
+    {% if erreur %}
+        <p class="alerte" role="alert">{{ erreur }}</p>
+    {% elif resultat %}
+        <p class="{% if resultat.fraude %}alerte{% else %}resultat{% endif %}">
+            {% if resultat.fraude %}Fraude probable{% else %}Transaction normale{% endif %}
+            &middot; probabilit&eacute; {{ resultat.probabilite|floatformat:4 }}
+            <br>Mod&egrave;le {{ resultat.version_modele }}
+            &middot; r&eacute;f&eacute;rence {{ resultat.id_requete }}
+        </p>
+    {% endif %}
+</main>
+</body>
+</html>

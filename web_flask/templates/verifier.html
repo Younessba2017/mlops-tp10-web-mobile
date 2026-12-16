@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contr&ocirc;le de fraude</title>
+    <style>
+        body { margin: 0; background: #f2f5fb; color: #22304f; font: 16px Arial, sans-serif; }
+        main { max-width: 480px; margin: 32px auto; padding: 24px; background: white; }
+        label { display: block; margin: 14px 0; }
+        input, select { display: block; width: 100%; box-sizing: border-box; margin-top: 5px; padding: 8px; font: inherit; }
+        button { padding: 10px 18px; border: 0; background: #1b2a5b; color: white; font: inherit; cursor: pointer; }
+        .resultat { padding: 12px; background: #e4f3ed; }
+        .alerte { padding: 12px; background: #fae8e8; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Contr&ocirc;le de fraude</h1>
+    <form method="post">
+        <label>Montant (MAD)
+            <input name="montant" value="{{ valeurs.get('montant', '1800') }}">
+        </label>
+        <label>Anciennet&eacute; du compte (mois)
+            <input name="anciennete" value="{{ valeurs.get('anciennete', '30') }}">
+        </label>
+        <label>Op&eacute;rations sur 24 h
+            <input name="freq_24h" value="{{ valeurs.get('freq_24h', '4') }}">
+        </label>
+        <label>Op&eacute;ration de nuit
+            <select name="nuit">
+                <option value="1" {% if valeurs.get('nuit', '1') == '1' %}selected{% endif %}>Oui</option>
+                <option value="0" {% if valeurs.get('nuit') == '0' %}selected{% endif %}>Non</option>
+            </select>
+        </label>
+        <button type="submit">V&eacute;rifier</button>
+    </form>
+
+    {% if erreur %}
+        <p class="alerte" role="alert">{{ erreur }}</p>
+    {% elif resultat %}
+        <p class="{{ 'alerte' if resultat.fraude else 'resultat' }}">
+            {{ 'Fraude probable' if resultat.fraude else 'Transaction normale' }}
+            &middot; probabilit&eacute; {{ '%.4f' | format(resultat.probabilite) }}
+        </p>
+    {% endif %}
+</main>
+</body>
+</html>

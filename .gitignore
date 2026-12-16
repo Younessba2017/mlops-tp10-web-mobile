@@ -1,0 +1,13 @@
+.env
+api/models/
+db.sqlite3
+db.sqlite3-journal
+node_modules/
+.expo/
+dist/
+.dart_tool/
+build/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
